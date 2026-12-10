@@ -2,7 +2,7 @@
 
 A portfolio-focused exploratory data analysis project using **Python, Pandas, Seaborn, and Matplotlib**. It examines sales, profit, discounts, shipping, market performance, monthly trends, and returned orders from the Global Superstore sample workbook.
 
-## Project highlights
+## Project Highlights
 
 - Reviews data types, missing values, duplicate rows, and date coverage.
 - Compares sales and profit across categories, sub-categories, and markets.
@@ -11,53 +11,70 @@ A portfolio-focused exploratory data analysis project using **Python, Pandas, Se
 - Joins the Returns sheet to Orders using `Order ID` and calculates a distinct-order return share.
 - Uses a fixed random seed for reproducible sampled visualizations.
 
-## Repository structure
+## Repository Structure
 
 ```text
 Global-Superstore-EDA/
-├── Global_Superstore_EDA.ipynb  # Interactive notebook with outputs and visualizations
-├── Global_Superstore_EDA.py     # Standalone Python script version
-├── Global_Superstore.xlsx       # Source workbook (Orders, Returns, People)
-├── requirements.txt             # Python dependencies
-├── .gitignore                   # Ignore rules for local/generated files
-└── README.md                    # Project documentation
+├── Global_Superstore_EDA.ipynb
+├── Global_Superstore_EDA.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-## Run locally
+## Installation and Usage
 
-Recommended: Python 3.9+. From this directory, run:
+Python 3.9 or later is recommended.
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
 python -m pip install -r requirements.txt
+```
+
+Run the Jupyter notebook:
+
+```bash
 jupyter notebook Global_Superstore_EDA.ipynb
 ```
 
-To run the standalone Python script instead, use:
+Or run the standalone Python script:
 
 ```bash
 python Global_Superstore_EDA.py
 ```
 
-The script prints analysis tables in the terminal and opens the charts using Matplotlib. Keep `Global_Superstore.xlsx` in the project directory. The script locates the workbook relative to its own file, so it can be launched from another working directory too.
+Keep `Global_Superstore.xlsx` in the project directory when running the analysis.
 
-## Dataset source and attribution
+## Dataset Source
 
-The workbook is the Tableau Global Superstore sample dataset. The source download referenced for this project is:
-[Tableau — Global Superstore sample workbook](https://www.tableau.com/sites/default/files/training/global_superstore.zip).
+The project uses the Tableau Global Superstore sample dataset.
 
-The workbook is included for reproducibility. Before redistributing the dataset in a public repository, review the source provider's current terms and any applicable usage restrictions. The analysis code and source dataset may have different licensing terms.
+[Tableau — Global Superstore Sample Workbook](https://www.tableau.com/sites/default/files/training/global_superstore.zip)
 
-## Key observations
+Please review the dataset provider's terms before redistributing the workbook.
 
-The notebook calculates its findings directly from the workbook, including total sales/profit, category and market performance, the lowest-profit sub-category, discount/profit correlation, and the share of distinct orders listed in Returns. See **Section 10 — Key findings** for the reproducible results.
+## Key Analysis Areas
+
+- Sales and profit performance
+- Category and sub-category analysis
+- Market performance
+- Monthly sales and profit trends
+- Discount and profitability relationships
+- Returned-order analysis
+
+See **Section 10 — Key Findings** in the notebook for calculated results.
 
 ## Notes
 
-- The Orders sheet contains order-line rows; distinct orders are counted with `Order ID`.
+- Distinct orders are counted using `Order ID`.
 - Missing postal codes are reported, not imputed.
-- Scatter plots use a fixed sample for readability; aggregate metrics use the full dataset.
-- Correlation is not causation.
-- The notebook uses local files only. It does not require API keys, tokens, external services, or network access.
+- Scatter plots use a fixed sample for readability.
+- Correlation does not imply causation.
+- The project does not require API keys or external services.
