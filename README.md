@@ -1,33 +1,47 @@
 # Global Superstore — Exploratory Data Analysis
 
-An exploratory data analysis (EDA) portfolio project using Python to investigate sales, profit, product categories, markets, monthly trends, discounts, correlations, and shipping modes in the Global Superstore sample dataset.
+A Python-based exploratory data analysis (EDA) project using the **Global Superstore** Excel dataset. The project explores sales, profit, product performance, market performance, monthly trends, discounts, shipping patterns, and returned orders.
 
-## Project objectives
+## Project overview
 
-This project explores the following business questions:
+This project uses Python and common data-analysis libraries to examine the Global Superstore dataset and identify patterns that can support business decisions.
 
-1. Which product categories generate the highest sales and profit?
-2. Which product sub-categories contribute positively or negatively to profit?
-3. How do sales and profit differ across markets?
-4. How do sales and profit change over time?
-5. What relationship can be observed between discounts and profit?
-6. How are selected numerical variables correlated?
-7. Which shipping modes are used most frequently?
+### Business questions
 
-## Tools and libraries
+1. Which product categories and sub-categories generate the most sales and profit?
+2. Which markets perform best in terms of sales and profit?
+3. How do sales and profit change over time?
+4. How are discounts associated with profit?
+5. Which shipping modes are used most often?
+6. Which products are the most and least profitable?
+7. What proportion of distinct orders appears in the Returns data, when that sheet is available?
+
+## Dataset
+
+The Excel dataset is included in the project folder:
+
+```text
+Global Superstore.xls
+```
+
+The workbook is expected to contain an `Orders` worksheet. If a `Returns` worksheet is present, the analysis also calculates returned-order metrics.
+
+**Important:** The workbook is included in this project archive. Before publishing or redistributing the dataset on GitHub or elsewhere, make sure its original source terms permit redistribution. If redistribution is not permitted, remove the workbook from the repository and update the setup instructions accordingly.
+
+## Tools and technologies
 
 - Python
-- Pandas and NumPy
+- Pandas
+- NumPy
 - Matplotlib
 - Seaborn
 - Jupyter Notebook
 
-See `requirements.txt` for the project's Python dependencies.
-
 ## Repository structure
 
 ```text
-Global-Superstore-EDA/
+Global-Superstore_EDA/
+│
 ├── images/
 │   ├── 01_sales_profit_category.png
 │   ├── 02_profit_subcategory.png
@@ -36,114 +50,127 @@ Global-Superstore-EDA/
 │   ├── 05_discount_profit_analysis.png
 │   ├── 06_correlation_heatmap.png
 │   └── 07_shipping_mode.png
+│
+├── Global Superstore.xls
 ├── Global_Superstore_EDA.ipynb
 ├── Global_Superstore_EDA.py
-├── requirements.txt
-├── .gitignore
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
-## Dataset
+## Installation and setup
 
-The analysis uses the Tableau Global Superstore sample workbook. The workbook is not included in this repository. Obtain it from the [Tableau Global Superstore sample workbook](https://www.tableau.com/sites/default/files/training/global_superstore.zip), then place `Global_Superstore.xlsx` in the project root (the same folder as the Python script and notebook).
+### 1. Clone the repository
 
-Please review the dataset provider's current terms before redistributing the workbook.
-
-## Visual analysis
-
-### 1. Sales and profit by category
-
-![Sales and profit by category](images/01_sales_profit_category.png)
-
-Technology has the largest sales and profit totals among the three categories in this chart. Office Supplies contributes more profit than Furniture, despite having lower sales than Furniture. This illustrates why category performance should be assessed using both sales and profit.
-
-### 2. Profit by sub-category
-
-![Profit by sub-category](images/02_profit_subcategory.png)
-
-The chart shows substantial differences in profitability across sub-categories. Copiers appear among the strongest profit contributors, while Tables show a negative profit result. Loss-making sub-categories are useful candidates for further investigation of pricing, costs, and discounting.
-
-### 3. Sales and profit by market
-
-![Sales and profit by market](images/03_market_performance.png)
-
-APAC has the highest sales and profit among the markets shown, followed by Europe. The chart also shows that market contribution varies considerably, so sales and profit should be reviewed together when comparing markets.
-
-### 4. Monthly sales and profit trends
-
-![Monthly sales and profit trends](images/04_monthly_trends.png)
-
-Both monthly sales and monthly profit fluctuate over the period shown. The later part of the series contains several higher peaks. Reviewing trends over time can help with planning, but individual peaks should be interpreted in the context of seasonality and the underlying order data.
-
-### 5. Discount, sales, and profit relationships
-
-![Discount and profit analysis](images/05_discount_profit_analysis.png)
-
-The scatter plots show the spread of sampled order-line observations. Negative profit observations appear at multiple discount levels, and higher discounts are often associated with lower profit in the plotted sample. This is an observed association, not proof that discounts alone cause losses. The plots use a sample for readability, as described in the analysis.
-
-### 6. Correlation between numerical variables
-
-![Correlation heatmap](images/06_correlation_heatmap.png)
-
-In the displayed correlation matrix, Sales and Shipping Cost have a relatively strong positive correlation (about 0.77), while Profit and Discount show a negative correlation (about -0.32). Correlation measures linear association; it does not establish causation.
-
-### 7. Distinct orders by shipping mode
-
-![Distinct orders by shipping mode](images/07_shipping_mode.png)
-
-Standard Class is the most frequently used shipping mode in the chart, followed by Second Class, First Class, and Same Day. These order counts can help describe shipping preferences and support further logistics analysis.
-
-## Data preparation and analysis
-
-The notebook and script cover data inspection and exploratory analysis, including data types, missing values, duplicate rows, date coverage, category and sub-category performance, market comparisons, monthly trends, numerical correlations, and returned-order analysis using the Returns sheet where available in the workbook.
-
-The notebook should be run from top to bottom to reproduce its tables and visualizations. Review the code and notebook outputs for the exact calculations and definitions used.
-
-## Run locally
-
-Python 3.9 or later is recommended.
-
-Create and activate a virtual environment on Windows CMD:
-
-```cmd
-python -m venv .venv
-.venv\Scripts\activate
+```bash
+git clone https://github.com/YOUR-USERNAME/Global-Superstore-EDA.git
+cd Global-Superstore-EDA
 ```
 
-Install dependencies:
+Replace `YOUR-USERNAME` with your GitHub username.
+
+### 2. Create a virtual environment
+
+**Windows Command Prompt:**
 
 ```cmd
-python -m pip install -r requirements.txt
+py -m venv .venv
+.venv\Scripts\activate.bat
 ```
 
-Run the notebook:
+**Windows PowerShell:**
 
-```cmd
-jupyter notebook Global_Superstore_EDA.ipynb
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
-Or run the Python script:
+### 3. Install the required libraries
 
-```cmd
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4. Run the Python analysis
+
+The dataset file `Global Superstore.xls` should remain in the project root, alongside `Global_Superstore_EDA.py`.
+
+```bash
 python Global_Superstore_EDA.py
 ```
 
-Keep `Global_Superstore.xlsx` in the project root when running the analysis.
+The script prints data-quality checks and analysis summaries, and displays the charts.
 
-## Business considerations
+### 5. Run the Jupyter Notebook
 
-Based on the patterns shown in the visualizations, areas for further business investigation include:
+```bash
+jupyter notebook
+```
 
-- Reviewing pricing, costs, and discounting for loss-making sub-categories.
-- Comparing market profitability as well as market sales.
-- Using monthly trends to inform inventory and sales planning.
-- Evaluating shipping-mode demand when reviewing logistics operations.
+Open `Global_Superstore_EDA.ipynb` and run the cells in order.
 
-These are investigation points, not causal conclusions. Validate them against the detailed results and business context before making operational decisions.
+## Analysis and visualizations
 
-## Limitations
+The project includes analysis of:
 
-- The discount/profit and sales/profit scatter plots use a sample for readability.
-- Correlation does not imply causation.
-- The charts summarize the data available in the sample workbook and should not be treated as forecasts.
-- The dataset is a sample dataset, not necessarily representative of a live retailer's current operations.
+- Data shape, missing values, and duplicate rows
+- Overall sales, profit, and profit margin
+- Category and sub-category performance
+- Market performance
+- Monthly sales and profit trends
+- Discount and profit relationship
+- Top and bottom products by profit
+- Distinct orders by shipping mode
+- Returned-order share, if a `Returns` worksheet is available
+- Correlations between numeric columns
+
+### Project charts
+
+**1. Sales and profit by category**
+
+![Sales and profit by category](images/01_sales_profit_category.png)
+
+**2. Profit by sub-category**
+
+![Profit by sub-category](images/02_profit_subcategory.png)
+
+**3. Market performance**
+
+![Market performance](images/03_market_performance.png)
+
+**4. Monthly sales and profit trends**
+
+![Monthly trends](images/04_monthly_trends.png)
+
+**5. Discount and profit analysis**
+
+![Discount and profit analysis](images/05_discount_profit_analysis.png)
+
+**6. Correlation heatmap**
+
+![Correlation heatmap](images/06_correlation_heatmap.png)
+
+**7. Shipping mode analysis**
+
+![Shipping mode analysis](images/07_shipping_mode.png)
+
+## Important interpretation notes
+
+- Overall profit margin is calculated as total profit divided by total sales, multiplied by 100.
+- Correlation describes an association between variables; it does not prove that one variable causes another.
+- Returned-order metrics use distinct order IDs to avoid counting the same order more than once.
+- Results depend on the contents and quality of the supplied workbook. Interpret findings using the values produced when you run the project.
+
+## Future improvements
+
+- Add a dedicated data-cleaning and validation module.
+- Export key analysis tables to CSV files.
+- Add more business-focused recommendations based on verified results.
+- Develop an interactive dashboard using Power BI, Tableau, or Streamlit.
+
+## Author
+
+**SHAIK SAMEENA SULTHANA**
+
+Add your GitHub profile or portfolio link here.
