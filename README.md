@@ -2,7 +2,7 @@
 
 A Python-based exploratory data analysis (EDA) project using the Global Superstore Excel workbook. The project examines sales, profit, product categories, sub-categories, markets, regions, customer segments, discounts, shipping patterns, monthly trends, and returned orders (when the workbook includes a `Returns` worksheet).
 
-This repository is maintained as a **standalone Python project**. The analysis runs from a regular `.py` file; a Jupyter Notebook is not required.
+This repository is maintained as a standalone Python project. The analysis runs from a regular `.py` file; a Jupyter Notebook is not required.
 
 ## Project structure
 
@@ -31,7 +31,7 @@ The `outputs/` and `images/` folders are created automatically by the script if 
 
 ## Dataset
 
-The script expects **`Global Superstore.xls`** in the project root, next to `Global_Superstore_EDA.py`.
+The script expects `Global Superstore.xls` in the project root, next to `Global_Superstore_EDA.py`.
 
 The workbook must contain an `Orders` worksheet. A `Returns` worksheet is optional; if present, the script also calculates returned-order metrics.
 
@@ -58,13 +58,13 @@ py -m venv .venv
 
 ### 2. Activate the environment
 
-**Command Prompt:**
+Command Prompt:
 
 ```cmd
 .venv\Scripts\activate.bat
 ```
 
-**PowerShell:**
+PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -143,6 +143,7 @@ It also creates or refreshes the following charts in `images/`:
 This repository demonstrates a reproducible Python data-analysis workflow: loading an Excel workbook, checking data quality, analyzing business performance, exporting CSV reports, and generating chart images from a standalone Python script.
 
 For an interview, be prepared to explain:
+
 - How the workbook is loaded and validated.
 - How sales, profit, and profit margin are calculated.
 - What the category and market summaries show.
@@ -151,4 +152,4 @@ For an interview, be prepared to explain:
 
 ## Author
 
-Shaik Sameena Sulthana .
+shaik sameena sulthana
